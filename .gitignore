@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+
+# Environment and local config
+.env
+.env.local
+.env.*.local
+config/env/env.json
+
+# Build / runtime
+.monitor
+data
+dist/
+build/
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Terraform
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+.terraform.tfstate.lock.info
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+*.tfvars.json
+
+# Helm
+*.tgz
+charts/*.tgz
+Chart.lock
+
+# Docker
+.docker/
+
+# Misc
+*.bak
+*.tmp

@@ -1,0 +1,108 @@
+
+replicaCount: 2
+
+
+image:
+  repository: 050752606469.dkr.ecr.ap-south-1.amazonaws.com/swimlane-app
+  pullPolicy: IfNotPresent
+  tag: "0.3"
+
+
+imagePullSecrets: []
+
+nameOverride: ""
+fullnameOverride: "swimlane-app"
+
+
+serviceAccount:
+  create: true
+  automount: true
+  annotations: {}
+  name: ""
+
+
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext: {}
+
+securityContext:
+  runAsUser: 1000
+
+
+
+service:
+  
+  type: ClusterIP
+  port: 3000
+
+ingress:
+  enabled: true
+  className: "alb"
+  annotations:
+    kubernetes.io/ingress.class: alb
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/group.name: swimlane-dev
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:ap-south-1:050752606469:certificate/8055dbd1-5a60-4d87-bec1-3d89f6182d95
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80},{"HTTPS":443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: "443"
+
+
+
+  hosts:
+    - host: ""
+      paths:
+        - path: /
+          pathType: Prefix
+
+  tls: []
+
+
+# All keys defined here are created in the Secret and mounted into the pod via envFrom (no per-key ref).
+# When existingSecret.name is set, that secret is used instead and all its keys are mounted.
+secret:
+  create: true
+  data:
+    MONGODB_URL: "mongodb://root:MGNs9daNiYISO1Pk@mongodb-headless.mongodb.svc.cluster.local:27017/dev?replicaSet=rs0&authSource=admin"
+
+existingSecret:
+  name: ""   # if set, this secret is mounted in full via envFrom (chart does not create a secret)
+
+env: []
+
+
+resources: 
+  limits:
+    cpu: 300m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+livenessProbe:
+  httpGet:
+    path: /
+    port: http
+readinessProbe:
+  httpGet:
+    path: /
+    port: http
+
+autoscaling:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 90
+  targetMemoryUtilizationPercentage: 90
+
+volumes: []
+
+volumeMounts: []
+
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
